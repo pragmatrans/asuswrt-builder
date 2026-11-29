@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Гілка/тег Asuswrt-Merlin/asuswrt-merlin.ng"
+        description: "Гілка/тег Asuswrt-Merlin/asuswrt-merlin.ng (5.15-дерево живе у main-sdk620)"
         required: true
-        default: "rt-be92u-main"
+        default: "main-sdk620"
       model:
         description: "Ціль make (нижнім регістром, як у gnuton: rt-be92u)"
         required: true
