@@ -315,8 +315,8 @@ jobs:
           for f in "${files[@]}"; do
             cp -v "$f" "$WORK_DIR/artifacts/"
             b=$(basename "$f")
-            md5sum "$f" | sed 's#.*/##' > "$WORK_DIR/artifacts/$b.md5"
-            sha256sum "$f" | sed 's#.*/##' > "$WORK_DIR/artifacts/$b.sha256"
+            ( cd "$(dirname "$f")" && md5sum "$(basename "$f")" ) > "$WORK_DIR/artifacts/$b.md5"
+            ( cd "$(dirname "$f")" && sha256sum "$(basename "$f")" ) > "$WORK_DIR/artifacts/$b.sha256"
           done
 
       - uses: actions/upload-artifact@v4
